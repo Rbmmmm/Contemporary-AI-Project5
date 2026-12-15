@@ -79,8 +79,11 @@ def call_qwen_vl(
 # Main
 # ============================================================
 def main(args):
+    api_key = os.environ.get("DASHSCOPE_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit("Set DASHSCOPE_API_KEY before running this script.")
     client = OpenAI(
-        api_key="REVOKED_DASHSCOPE_KEY",
+        api_key=api_key,
         base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
     )
 
